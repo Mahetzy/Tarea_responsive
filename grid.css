@@ -1,0 +1,90 @@
+*{
+    box-sizing: border-box;
+}
+
+.conteiner{
+    display: grid;
+    grid-template-columns: 120px 1fr 160px;
+    grid-template-rows: 80px 1fr 1fr 120px;
+    grid-template-areas: 
+        "a1 header h2"
+        "a2 content content"
+        "a2 content content"
+        "a2 f2 f3"
+    ;
+    gap: 5px;
+    height: 100vh;
+}
+
+.item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: gray;
+    color: white;
+    padding: 15px;
+}
+
+.a1 {
+    grid-area: a1;
+}
+
+.header {
+    grid-area: header;
+}
+
+.h2 {
+    grid-area: h2;
+}
+
+.a2 {
+    grid-area: a2;
+}
+
+.content {
+    grid-area: content;
+}
+
+.f2 {
+    grid-area: f2;
+}
+
+.f3 {
+    grid-area: f3;
+}
+
+@media(max-width: 1023px) and (min-width:640px){
+    .conteiner{
+        height: 10vh;
+        grid-template-columns: 120px 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: 
+          "header a1"
+          "a2      a1"
+          "h2      content"
+          "f2      f3"
+        ;
+        gap: 5px;
+    }
+}
+
+@media(max-width: 600px){
+    .conteiner{
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: 
+            "header"
+            "a1"
+            "a2"
+            "h2"
+            "content"
+            "f2"
+            "f3"
+        ;
+        gap: 5px;
+    }
+    
+    .item{
+        min-height: 80px;
+    }
+}
